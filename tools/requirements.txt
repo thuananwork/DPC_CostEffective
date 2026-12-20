@@ -1,0 +1,4 @@
+# Cần Python 3.9 trở lên. Dùng khoảng phiên bản rộng để chạy được trên nhiều máy.
+pandas>=2.0
+matplotlib>=3.7
+jupyter

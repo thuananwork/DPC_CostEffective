@@ -1,0 +1,17 @@
+results/raw/
+**/target/
+*.jfr
+*.log
+*.class
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+notebook/
+.venv/
+/data/raw/
+/results/figures/
+/docs/*
+!/docs/notes/
+/docs/notes/*
+!/docs/notes/CHAY_TREN_MAY_KHAC.md

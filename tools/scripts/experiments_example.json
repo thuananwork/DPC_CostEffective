@@ -1,0 +1,9 @@
+[
+  {
+    "name": "SIGN_positive",
+    "dataset": "data/processed/SIGN_cost_binary_positive.txt",
+    "minsup": 37,
+    "maxcost": 30,
+    "repetitions": 1
+  }
+]
