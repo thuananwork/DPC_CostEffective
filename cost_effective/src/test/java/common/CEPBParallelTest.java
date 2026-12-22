@@ -20,7 +20,18 @@ class CEPBParallelTest {
         check("../data/processed/test/SIGN_positive_first100.txt", "sign", "15", "10");
     }
 
+    /** Ban chia nho nhanh nang cung phai cho dung tap mau cua ban goc. */
+    @Test
+    void stealingMatchesSequentialForEveryThreadCountAndRepetition() throws Exception {
+        check("../data/raw/example_CEPB.txt", "example-stealing", "2", "50", true);
+        check("../data/processed/test/SIGN_positive_first100.txt", "sign-stealing", "15", "10", true);
+    }
+
     private void check(String input, String name, String support, String cost) throws Exception {
+        check(input, name, support, cost, false);
+    }
+
+    private void check(String input, String name, String support, String cost, boolean stealing) throws Exception {
         Path baseline = temp.resolve(name + "-baseline.txt");
         RunCEPB.main(new String[] {input, baseline.toString(), support, cost, "-1000", "1"});
         Set<String> expected = patterns(baseline);
@@ -28,9 +39,14 @@ class CEPBParallelTest {
         for (int threads : new int[] {1, 2, 4, 8}) {
             for (int repeat = 1; repeat <= 20; repeat++) {
                 Path output = temp.resolve(name + "-parallel.txt");
-                RunCEPBParallel.main(new String[] {
+                String[] arguments = {
                     input, output.toString(), support, cost, "-1000", Integer.toString(threads), "1"
-                });
+                };
+                if (stealing) {
+                    RunCEPBStealing.main(arguments);
+                } else {
+                    RunCEPBParallel.main(arguments);
+                }
                 Set<String> actual = patterns(output);
                 if (!expected.equals(actual)) {
                     Set<String> missing = new TreeSet<>(expected);

@@ -1,23 +1,54 @@
-# Đồ án: Tính toán và phân tán song song
+# Đồ án: Tính toán phân tán và song song (GCOS129)
 
-Đề tài: Mining cost-effective patterns in event logs (Fournier-Viger et al., Knowledge-Based Systems, 2020).
-DOI: 10.1016/j.knosys.2019.105241
+Đề tài: song song hóa thuật toán CEPB trong bài báo "Mining cost-effective patterns in event logs" (Fournier-Viger và cộng sự, Knowledge-Based Systems, 2020). DOI: 10.1016/j.knosys.2019.105241
 
-Mục tiêu: làm lại thực nghiệm của bài gốc (baseline), đề xuất cải tiến (song song hóa), so sánh với baseline.
+Nhóm: Nguyễn Thuận An (2541863001), Phan Chí Thanh (2541863049), lớp 25SCT33.
 
 ## Cấu trúc
-- docs/      kế hoạch, bài báo PDF, ghi chú học, câu hỏi vấn đáp
-- notebook/  Jupyter: phân tích kết quả, vẽ biểu đồ
-- tools/     spmf.jar, script Python chạy thí nghiệm, requirements.txt
-- data/      raw (dữ liệu gốc, không sửa) và processed (đúng định dạng SPMF)
-- results/   raw (CSV kết quả đo) và figures (biểu đồ)
-- cost_effective/  dự án Java Maven: baseline, parallel, common, test
 
-## Quy ước
-- Dữ liệu gốc không bao giờ sửa.
-- Mọi con số trong báo cáo phải sinh ra từ script hoặc notebook chạy lại được.
-- Tên file kết quả: YYYYMMDD_<thuattoan>_<ghichu>.csv
-- Tên thư mục và file dùng chữ không dấu, không khoảng trắng.
+- `cost_effective/`: dự án Java Maven
+  - `src/main/java/ca/pfv/spmf`: mã CEPB gốc của SPMF 2.70 (GPL v3), không sửa
+  - `src/main/java/parallel`: bản song song của nhóm
+  - `src/main/java/common`: chương trình chạy từng bản
+  - `src/test/java`: kiểm thử so với bản gốc
+- `data/`: `raw` là dữ liệu gốc, `processed` là dữ liệu đã gán chi phí và nhãn
+- `tools/scripts/`: script sinh dữ liệu và chạy đo
+- `tools/diag_memorylogger/`: lớp rỗng thay cho hàm đo bộ nhớ, dùng cho bản "bỏ hàm đo"
+- `results/`: số liệu đo
 
-## Cách chạy
-(Sẽ bổ sung khi hoàn thành giai đoạn 0 và 2.)
+## Yêu cầu
+
+JDK 17 trở lên (đã chạy với JDK 22). Không cần cài Maven vì có sẵn Maven Wrapper.
+
+## Cách chạy (PowerShell, đứng trong thư mục `cost_effective`)
+
+Biên dịch và kiểm thử:
+
+```powershell
+.\mvnw.cmd test
+```
+
+Bản gốc, giữ kết quả trong bộ nhớ:
+
+```powershell
+java -Xmx6g -cp target/classes common.RunCEPBMemory ../data/processed/SIGN_cost_binary_positive.txt 22 30 -1000 1
+```
+
+Bản gốc đã bỏ hàm đo bộ nhớ (biên dịch lớp rỗng một lần rồi chạy):
+
+```powershell
+javac -d ..\tools\diag_memorylogger\classes ..\tools\diag_memorylogger\src\ca\pfv\spmf\tools\MemoryLogger.java
+java -Xmx6g -cp "..\tools\diag_memorylogger\classes;target/classes" common.RunCEPBMemory ../data/processed/SIGN_cost_binary_positive.txt 22 30 -1000 1
+```
+
+Bản song song 4 luồng:
+
+```powershell
+java -Xmx6g -cp target/classes common.RunCEPBParallel ../data/processed/SIGN_cost_binary_positive.txt - 22 30 -1000 4 1
+```
+
+Thứ tự tham số: file dữ liệu, file kết quả (`-` là không ghi file), minsup, maxcost, minOccupancy, số luồng, bật cận dưới. `RunCEPBMemory` không có file kết quả và số luồng.
+
+Kết quả đúng của ví dụ trên, giống nhau ở cả ba bản: 523.004 mẫu, 39.062.333 ứng viên.
+
+Cấu hình đo chính thức cần máy 32 GB RAM (`-Xmx24g`).
