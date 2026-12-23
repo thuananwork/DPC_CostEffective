@@ -1,4 +1,0 @@
-- Biên dịch: `cd cost_effective; .\mvnw.cmd -q -DskipTests package`
-- SEQ = `java -Xmx<H> -cp "..\tools\diag_memorylogger\classes;target/classes" common.RunCEPBMemory <file> <minsup> <maxcost> -1000 1`
-- PAR = `java -Xmx<H> -cp target/classes common.RunCEPBParallel <file> - <minsup> <maxcost> -1000 <số luồng> 1`
-- Kết quả kiểm tra tương đương (để so khớp trên máy mới): SIGN minsup 22 maxcost 30 cho 523.004 mẫu và 39.062.333 ứng viên; FIFA minsup 1278 maxcost 100 cho 12.137 mẫu và 621.588 ứng viên.

@@ -7,7 +7,6 @@ results/raw/
 .vscode/
 __pycache__/
 *.pyc
-notebook/
 .venv/
 /data/raw/
 /results/figures/
