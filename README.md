@@ -8,13 +8,13 @@ Nhóm: Nguyễn Thuận An (2541863001), Phan Chí Thanh (2541863049), lớp 25S
 
 - `cost_effective/`: dự án Java Maven
   - `src/main/java/ca/pfv/spmf`: mã CEPB gốc của SPMF 2.70 (GPL v3), không sửa
-  - `src/main/java/parallel`: bản song song của nhóm
+  - `src/main/java/parallel`: hai bản song song của nhóm: `AlgoCEPBParallel` chia theo nhánh gốc, `AlgoCEPBStealing` chia nhỏ nhánh nặng
   - `src/main/java/common`: chương trình chạy từng bản
   - `src/test/java`: kiểm thử so với bản gốc
 - `data/`: `raw` là dữ liệu gốc, `processed` là dữ liệu đã gán chi phí và nhãn
 - `tools/scripts/`: script sinh dữ liệu và chạy đo
 - `tools/diag_memorylogger/`: lớp rỗng thay cho hàm đo bộ nhớ, dùng cho bản "bỏ hàm đo"
-- `results/`: số liệu đo
+- `results/may_ban/`: số liệu đo chính thức trên máy bàn (`final24.csv` là đợt chính, `chia_nhanh.csv` là đợt bổ sung, `nhanh_*.csv` là thời gian từng nhánh)
 
 ## Yêu cầu
 
@@ -47,8 +47,14 @@ Bản song song 4 luồng:
 java -Xmx6g -cp target/classes common.RunCEPBParallel ../data/processed/SIGN_cost_binary_positive.txt - 22 30 -1000 4 1
 ```
 
+Bản chia nhỏ nhánh nặng, 4 luồng:
+
+```powershell
+java -Xmx6g -cp target/classes common.RunCEPBStealing ../data/processed/SIGN_cost_binary_positive.txt - 22 30 -1000 4 1
+```
+
 Thứ tự tham số: file dữ liệu, file kết quả (`-` là không ghi file), minsup, maxcost, minOccupancy, số luồng, bật cận dưới. `RunCEPBMemory` không có file kết quả và số luồng.
 
-Kết quả đúng của ví dụ trên, giống nhau ở cả ba bản: 523.004 mẫu, 39.062.333 ứng viên.
+Kết quả đúng của ví dụ trên, giống nhau ở cả bốn bản: 523.004 mẫu, 39.062.333 ứng viên.
 
 Cấu hình đo chính thức cần máy 32 GB RAM (`-Xmx24g`).
