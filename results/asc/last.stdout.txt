@@ -1,0 +1,8 @@
+=============  CEPB 2.42 STATISTICS =============
+ Pattern count : 10474881
+ Total time : 482388 ms
+ Max memory (mb) : 0.0
+===================================================
+
+Candidates: 982866133
+Projections: 10692409
